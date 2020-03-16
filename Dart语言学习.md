@@ -92,6 +92,9 @@ void main() {
   var constlist = const [1,2,3];
   print(constlist);
   
+  //定义一个动态类型的数组，不像其他语言，必须统一类型
+  List<dynamic> l4 = [1,'a',3,'b'];
+  
   //map
   var dic = {'0':0,'1':1,'2':2,'3':3};
   print(dic);
@@ -200,6 +203,19 @@ void f3({String s1 = '1',String s2}) {
 void printe(int e) {
   print(e);
 }
+```
+
+### 操作符
+* ?? 如果某一个变量为null，才会执行之后的赋值，类似swift的可选型判断：var b; b ?? 2;
+* is 用于判断类型，as 用于转换类型
+```
+//定义一个动态类型的数组
+  List<dynamic> l4 = [1,'a',3,'b'];
+  if(l4[1] is String) {
+    print(l4[1].toUpperCase());
+  }
+  print((l4[1] as String));
+
 ```
 
 
