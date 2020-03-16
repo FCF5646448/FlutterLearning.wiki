@@ -208,15 +208,43 @@ void printe(int e) {
 ### 操作符
 * ?? 如果某一个变量为null，才会执行之后的赋值，类似swift的可选型判断：var b; b ?? 2;
 * is 用于判断类型，as 用于转换类型
+* .. 双点号操作符，用于对象的连续调用。
 ```
 //定义一个动态类型的数组
   List<dynamic> l4 = [1,'a',3,'b'];
   if(l4[1] is String) {
     print(l4[1].toUpperCase());
   }
-  print((l4[1] as String));
+  print((l4[1] as String)); //注意得是字符串才能这样转，如果是l4[0]则还是无法转成字符串
+
+//双点号操作符 .. :sb和sb1的结果是一致的。
+  var sb = StringBuffer();
+  sb.write('a');
+  sb.write('b');
+  print(sb);
+  
+  var sb1 = StringBuffer();
+  sb1..write('a')..write('b');
+  print(sb1);
+ 
+// 双点号通常用于数据解析里面：
+final addressBook = (AddressBookBuilder()
+                       ..name = 'xxx'
+                       ..email = 'xxx@qq.com'
+                       ..phone = (PhoneBuilder()
+                                  ..num = '444-222-444'
+                                  ..label='home')
+                       .builder()).builder();
+
 
 ```
+
+### 控制流程
+略，基本和swift一样。没什么区别
+
+### 异常
+略，基本和swift一样。没什么区别
+
 
 
 
