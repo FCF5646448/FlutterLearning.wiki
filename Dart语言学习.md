@@ -46,7 +46,7 @@ Dart是强类型语言。
 
 ```
 void main() {
-  var name = '肖流平';
+  var name = 'xxx';
   
   print("hello $name");
   print('hello ${name}xxx');
@@ -117,5 +117,91 @@ void main() {
 }
 ```
 ### 函数
+每个程序都有一个main函数，它是整个程序的入口。
+函数也是一种对象，类型为Function，所以它可以作为参数传递，也可以赋值给变量；
+闭包是一个能访问其外层作用域变量的函数。
+
+函数参数和返回值类型可省略，如果函数体只有一句表达式，可使用=>来定义；
+如果函数没有指定返回值，则默认返回null，如果确实不想返回任何值，则可定义为void。
+参数：可选参数使用{}来指定，并且可使用注解@required标注为必须；可选位置参数使用[]来指定；可选参数默认使用=来指定，如未指定，则默认值为null；
+```
+void main() {
+  //函数
+  print(isNoble(1));
+  print(isNoble1(2));
+  print(isNoble2(3));
+  f1(p1:1,p2:2);
+  f2('1','2');
+  f2('1','2','3');
+  f3(s2:'2');
+  
+  //
+  var l1 = [1,2,3];
+  l1.forEach(printe);
+  
+  //匿名函数
+  l1.forEach((e){
+    print(e);
+  });
+  
+  //函数赋值给变量
+  var fc = (msg) => print(msg);
+  fc('123');
+  
+  //闭包
+  Function add(num n) {
+    return (num i) => n + i;
+  }
+  
+  //先定义函数
+  var f4 = add(2);
+  var f5 = add(3);
+  print(f4(3));
+  print(f5(4));
+  
+}
+
+//函数
+bool isNoble(int n){
+  return n == 1;
+}
+
+//省去返回值类型
+isNoble1(n) {
+  return n == 2;
+}
+
+//单行表达式
+isNoble2(n) => n == 3;
+
+//可选参数函数,函数调用时得指定参数名
+void f1({int p1, int p2, int p3}) {
+  print(p1);
+  print(p2);
+  print(p3);
+}
+
+//不确定参数，
+void f2(String s1,String s2,[String s3]) {
+  if (s3 == null) {
+    print(s1 + s2);
+  }else{
+    print(s1 + s2 + s3);
+  }
+}
+
+//参数有默认值,注意，要使用{}括起来
+void f3({String s1 = '1',String s2}) {
+  print(s1 + s2);
+}
+
+
+//函数作为参数传递
+void printe(int e) {
+  print(e);
+}
+```
+
+
 
 
