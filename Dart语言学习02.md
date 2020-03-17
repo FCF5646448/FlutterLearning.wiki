@@ -99,11 +99,48 @@ void main() {
 }
 ```
 #### Getter 和 Setter
+//自定义属性，但是不能是已存在的属性，比如不能给name添加set\get方法。
+```
+  String get newName {
+    return 'get name';
+  }
+  
+  set newName(String n){
+    name = n;
+  }
 
+  Pug p = new Pug.new1('犬夜叉',2);
+  p.newName = 'xxx';
+  print(p.newName);
 
+```
+#### 访问控制
+Dart默认的所有属性和方法都是public的，但是也可以在属性和方法名前添加'_'使其私有化。比如给name加上'_',那如果外部要访问的话，就可以重写一个set、get方法来实现私有化。
 
+#### 抽象类和方法
+使用关键字 abstract 声明抽象类；抽象类方法只声明不实现。
+```
+abstract class Animal {
+  void bark();
+  void _hidden();
+}
+```
+#### 静态方法
+在属性或者方法前添加static关键字实现静态化；
 
 ### 泛型
+```
+class DataHolder<T> {
+  T data;
+  DataHolder(this.data);
+}
+
+void main() {
+  Pug p = new Pug.new1('犬夜叉',2); 
+  DataHolder<Pug> p2 = new DataHolder(p);
+  print(p2.data.name); 
+}
+```
 
 ### 库
 
