@@ -8,10 +8,117 @@ Dart是基于单线程模型的语言，也就是说它同时只在一个线程�
 所有消息循环的机制是：先执行microtask消息，直到所有microtask消息执行完毕后，才开始执行event消息。所以插入的microtask的优先级永远是最高的。
 ![](https://user-gold-cdn.xitu.io/2018/4/15/162c9218b810b52e?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
+
+### Event队列
+
+### Microtask队列
+使用new Future或者new Future.delayed()来向event队列中添加事件。
+```
+new Future((){
+});
+```
+使用then链式输出
+```
+new Future(()=>2).then((v)=>v*2).then((v)=>print(v));
+```
+使用delayed延时
+```
+new Future.delayed(const Duration(seconds:1),(){
+});
+```
+注意几点：
+* 被添加到then()的方法会在future中立即执行，它不是一个任务，只是一个回调而已；
+* Future和Future.delayed()方法不会立即执行，只是会添加到队列中而已；
+* Future.value()构造方法会在一个microtask中完成；
+* Future.sync()构造方法会立马执行，并在microtask中完成
+
+### Microtask队列：scheduleMicrotask()方法
+```
+scheduleMicrotask((){
+});
+```
+
 ### 使用
-dart使用new Future或者 new Future.delayed()来向队列中添加事件。
+eg1:
 ```
+import 'dart:async';
+main() {
+  print('main #1 of 2');
+  scheduleMicrotask(() => print('microtask #1 of 2'));
+
+  new Future.delayed(new Duration(seconds:1),
+                     () => print('future #1 (delayed)'));
+  new Future(() => print('future #2 of 3'));
+  new Future(() => print('future #3 of 3'));
+
+  scheduleMicrotask(() => print('microtask #2 of 2'));
+
+  print('main #2 of 2');
+}
+
+//答案：
+main #1 of 2
+main #2 of 2
+microtask #1 of 2
+microtask #2 of 2
+future #2 of 3
+future #3 of 3
+future #1 (delayed)
 
 ```
+eg2:
+```
+import 'dart:async';
+main() {
+  print('main #1 of 2');
+  scheduleMicrotask(() => print('microtask #1 of 3'));
 
+  new Future.delayed(new Duration(seconds:1),
+      () => print('future #1 (delayed)'));
 
+  new Future(() => print('future #2 of 4'))
+      .then((_) => print('future #2a'))
+      .then((_) {
+        print('future #2b');
+        scheduleMicrotask(() => print('microtask #0 (from future #2b)'));
+      })
+      .then((_) => print('future #2c'));
+
+  scheduleMicrotask(() => print('microtask #2 of 3'));
+
+  new Future(() => print('future #3 of 4'))
+      .then((_)=>print('future 3a'))
+      .then((_) => new Future(
+                   () => print('future #3b (a new future)')))
+      .then((_) => print('future #3c'));
+
+  new Future(() => print('future #4 of 4'))
+    .then((_){
+      print('future #4a');
+      scheduleMicrotask(() => print('microtask #0 (from future #4a)'));
+    });
+  scheduleMicrotask(() => print('microtask #3 of 3'));
+  print('main #2 of 2');
+}
+
+//答案：
+main #1 of 2
+main #2 of 2
+microtask #1 of 3
+microtask #2 of 3
+microtask #3 of 3
+future #2 of 4
+future #2a
+future #2b
+future #2c
+microtask #0 (from future #2b)
+future #3 of 4
+future 3a
+future #4 of 4
+future #4a
+microtask #0 (from future #4a)
+future #3b (a new future)
+future #3c
+future #1 (delayed)
+```
+结果细细品味！！！
