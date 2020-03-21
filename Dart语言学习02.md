@@ -278,11 +278,7 @@ void futureDoWhile(){
 * Futuren.then() then()的返回值也是Future，所以可以将前一个Future的输出结果作为后一个Future的输入。实现链式调用。
 * Future.cathcError() 用于捕获异常
 * Future.whenComplete() 总是在Future完成之后调用，无论future的结果是正确的还是错误的。
-我们知道Future自动就是异步执行的，但是一味地使用链式编程让代码难以理解，所以可以使用**async**和**wait**.注意：await只能在async函数出现，async函数返回一个Future对象，如果没有返回Future对象，则将自动包装成Future对象。
-
-
-
-
+* Future自动就是异步执行的，可以查看[Dart的消息循环机制](https://github.com/FCF5646448/FlutterLearning/wiki/Dart%E8%AF%AD%E8%A8%80%E8%BF%9B%E9%98%B6%E2%80%94%E2%80%94%E6%B6%88%E6%81%AF%E5%BE%AA%E7%8E%AF%E6%9C%BA%E5%88%B6)里Future的使用方法。但是一味地使用链式编程让代码难以理解，所以可以使用**async**和**wait**.注意：await只能在async函数出现，async函数返回一个Future对象，如果没有返回Future对象，则将自动包装成Future对象。
 
 
 ### 生成器
