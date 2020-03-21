@@ -157,7 +157,7 @@ import 'dart:math' deferred as m;//延迟加载。
 
 ### 异步
 Future 表示未来要执行的某一步操作。
-Future的基础使用:
+#### Future的基础使用:
 ```
 //注意 Future是一个异步对象，切忌与swift的block关联
 import 'dart:async';
@@ -178,6 +178,10 @@ main() async{
   Future((){});
   Future((){print('hi');});
   Future(()=>print('hi1'));//简化版
+  
+  //Future.value 指定value值
+  var future = Future.value(1);
+  print(future);
   
   //带返回值的Future
   var p = await Future((){
@@ -210,6 +214,74 @@ main() async{
   });
 }
 ```
+#### Future的高级用法
+* **Future.foreach(Iterable elements, FutureOr action(T element))**
+根据某个集合，创建一系列的Future，并按顺序执行这些future。
+```
+//生成逐个Future并执行
+  Future.forEach({1,2,3},(num){
+    return Future.delayed(Duration(seconds:2),()=>print(num));
+  });
+```
+* **Future.wait ( Iterable<Future> futures,{bool eagerError: false, void cleanUp(T successValue)})**
+等待多个Future执行完成，并收集它们的结果。如果都执行完成，则会返回所有future的结果集合，如果其中有一个执行失败，则只会返回那个error。
+```
+//使用wait获取多个执行结果
+  var future1 = Future.delayed(Duration(seconds:1),()=>1);
+  var future2 = Future.delayed(Duration(seconds:2),()=>2);
+  var future3 = Future.delayed(Duration(seconds:3),()=>3);
+  Future.wait({future1,future2,future3}).then(print).catchError(print);
+//答案：[1,2,3]
+
+  var future1 = Future.delayed(Duration(seconds:1),()=>1);
+  var future2 = Future.delayed(Duration(seconds:2),()=>throw 'throw error2');
+  var future3 = Future.delayed(Duration(seconds:3),()=>3);
+  Future.wait({future1,future2,future3}).then(print).catchError(print);
+//答案：throw error2
+```
+* **Future.any(futures)**
+返回第一个执行完成的future的结果
+```
+//使用any返回第一个执行完毕的结果
+  Future
+      .any([1, 2, 5].map(
+          (delay) => new Future.delayed(new Duration(seconds: delay), () => delay)))
+      .then(print)
+      .catchError(print);
+//答案：1
+```
+* **Future.doWhile()**
+循环执行，直到返回false或者Future
+```
+void futureDoWhile(){
+  var random = new Random();
+  var totalDelay = 0;
+  Future
+      .doWhile(() {
+    if (totalDelay > 10) {
+      print('total delay: $totalDelay seconds');
+      return false;
+    }
+    var delay = random.nextInt(5) + 1;
+    totalDelay += delay;
+    return new Future.delayed(new Duration(seconds: delay), () {
+      print('waited $delay seconds');
+      return true;
+    });
+  })
+      .then(print)
+      .catchError(print);
+}
+```
+#### 总结：
+使用三种方法来监听Future的结果：Future.then()、Future.cathcError()、Future.whenComplete()
+* Futuren.then() then()的返回值也是Future，所以可以将前一个Future的输出结果作为后一个Future的输入。实现链式调用。
+* Future.cathcError() 用于捕获异常
+* Future.whenComplete() 总是在Future完成之后调用，无论future的结果是正确的还是错误的。
+我们知道Future自动就是异步执行的，但是一味地使用链式编程让代码难以理解，所以可以使用**async**和**wait**.注意：await只能在async函数出现，async函数返回一个Future对象，如果没有返回Future对象，则将自动包装成Future对象。
+
+
+
 
 
 
