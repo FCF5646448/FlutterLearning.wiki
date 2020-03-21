@@ -157,11 +157,60 @@ import 'dart:math' deferred as m;//延迟加载。
 
 ### 异步
 Future 表示未来要执行的某一步操作。
+Future的基础使用:
 ```
+//注意 Future是一个异步对象，切忌与swift的block关联
+import 'dart:async';
+
 //未来会得到一个字符串类型的值。Future是支持泛型的，所以可以使用这个格式。
 Future<String> getVersion() async => '1.0.0';
 
+//定义一个异步函数
+Future<String> getJocker(){
+  return new Future<String>((){
+    return "This is a jocker";
+  });
+}
+
+main() async{
+  
+  //最简单的Future
+  Future((){});
+  Future((){print('hi');});
+  Future(()=>print('hi1'));//简化版
+  
+  //带返回值的Future
+  var p = await Future((){
+    return 'xxxx1';
+  });
+  print(p);
+  
+  
+  //使用then
+  Future((){
+    return 'xxxx';
+  }).then((a){
+    print(a);
+  });
+  
+  Future(()=>1)
+    .then((v)=>v*2)
+    .then((v)=>print(v));
+  
+  //延时
+  Future.delayed(new Duration(seconds: 2),(){
+    return "hello world";
+  }).then((data){
+    print(data);
+  });
+  
+  //使用函数
+  getJocker().then((value){
+    print(value);
+  });
+}
 ```
+
 
 
 ### 生成器
