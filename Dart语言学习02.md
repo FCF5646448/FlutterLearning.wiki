@@ -282,11 +282,61 @@ void futureDoWhile(){
 
 
 ### 生成器
+生成器是一种惰性地产生序列值。
+生成器分为同步生成器Iterable和异步生成器Stream；
+使用sync*/yield来定义同步生成器，使用async*/yield来定义异步生成器，使用yield*来优化从嵌套的生成器里读取序列值。
+```
+//同步生成器
+Iterable<int> naturalsTo(int n) sync* {
+  int k = 0;
+  while(k<n) yield k++; 
+}
+
+//异步生成器
+Stream<int> asyncNaturalsTo(int n) async* {
+  int k = 0;
+  while(k<n) yield k++; 
+}
+
+//递归
+Iterable<int> naturalsTo2(int n) sync* {
+  if(n > 0){
+    yield n; //先返回n
+    yield*  naturalsTo2(n-1); //递归执行n-1
+  }
+}
+
+main(){
+  for(var n in naturalsTo(3)){
+    print(n);
+  }
+  
+  await for(var n in asyncNaturalsTo(3)){
+    print(n);
+  }
+  
+  for(var n in naturalsTo2(3)){
+    print(n);
+  }
+}
+
+```
 
 ### 可调用类
+如想让类像函数一样执行，这可以用call定义一个可以调用类：
+```
+class WannaFunc{
+  call(int a,int b)=>a+b;
+}
+mian(){
+  var wf = WannaFunc();
+  print(wf(1,2));
+}
+```
 
 ### 类型定义
-
+略
 ### 元数据
-
+略
 ### 注释
+略
