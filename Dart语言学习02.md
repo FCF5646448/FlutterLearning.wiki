@@ -143,8 +143,26 @@ void main() {
 ```
 
 ### 库
+* Dart的库使用import导入；
+* 内置库的URI前缀是dart:，由包管理工具提供的库的URI前缀是package:；
+* 如果导入的多个库之间出现标识符冲突，可使用as来给某个库命名；
+* 如果只想使用某个库里的部分内容，可以使用show或hide来展示或隐藏；
+* 如果要延时加载，可以使用deferred as来延迟加载库；
+```
+import 'dart:math'; //导入某一个库
+import 'dart:math' as m; //给math库取一个别名，主要是可能存在mathku里的命名和本地代码命名有冲突的情况
+import 'dart:math' show sqrt;//只使用math库里的sqrt分支，这样就只会导入这个分支；
+import 'dart:math' deferred as m;//延迟加载。
+```
 
 ### 异步
+Future 表示未来要执行的某一步操作。
+```
+//未来会得到一个字符串类型的值。Future是支持泛型的，所以可以使用这个格式。
+Future<String> getVersion() async => '1.0.0';
+
+```
+
 
 ### 生成器
 
