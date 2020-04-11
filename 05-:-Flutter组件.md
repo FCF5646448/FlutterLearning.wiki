@@ -3,3 +3,6 @@
 #### Widget的渲染过程——三棵树
 Widget
 
+https://meandni.com/2019/05/05/flutter-principle/#%E7%BB%84%E4%BB%B6%E6%B8%B2%E6%9F%93%E8%BF%87%E7%A8%8B%E7%AE%80%E8%BF%B0
+https://zhuanlan.zhihu.com/p/36577285
+https://juejin.im/post/5b9a7d396fb9a05d3154fa5a
