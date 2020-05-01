@@ -8,3 +8,5 @@ Flutter所有组件都是widget，那Flutter的UI显示原始是什么呢，它�
 
 Flutter将widget声明为不可变的，（我猜想这么做的目的是为了安全性，类似于swift的let，这个只是猜想，待查证），如果需要更新信息，则会被销毁重建（这里可以看出来为什么要职责分离了，一个数据的销毁重建远比一个渲染对象的销毁重建成本低的多）。具体来说，如果一个widget发生了改变，Element会被标记成dirty，等下一次更新视图事，则只会更新修改的部分同步给RenderObject。
 
+[渲染树](https://meandni.com/2019/05/05/flutter-principle/#%E8%87%AA%E5%AE%9A%E4%B9%89%E4%B8%80%E4%B8%AA-Center-%E6%8E%A7%E4%BB%B6)
+
